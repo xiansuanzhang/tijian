@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>体检中心</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="野生体检中心" />
+    <meta property="og:description" content="一次性查个明白" />
+    <meta property="og:url" content="https://xiansuanzhang.github.io/tijian/" />
+    <meta property="og:image" content="https://xiansuanzhang.github.io/tijian/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #fdfdfa;
+        --ink: #141414;
+        --ink-soft: #3d3d3d;
+        --line: #141414;
+        --line-thin: #b9b9b2;
+        --wash: #f2f2ec;
+        --mute: #8a8a82;
+        --stamp: #b3231b;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--wash);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        line-height: 1.6;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      .sheet {
+        max-width: 680px;
+        margin: 0 auto;
+        background: var(--paper);
+        border-left: 1px solid var(--line-thin);
+        border-right: 1px solid var(--line-thin);
+        min-height: 100vh;
+        padding: 18px 22px 28px;
+      }
+      @media (max-width: 560px) {
+        .sheet { padding: 14px 16px 24px; border-left: none; border-right: none; }
+      }
+
+      /* ---------- form header strip ---------- */
+      .form-strip {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 3px double var(--line);
+        padding-bottom: 8px;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        color: var(--ink-soft);
+      }
+      .form-strip .mono { font-size: 12px; letter-spacing: 0.05em; }
+
+      /* ---------- title block ---------- */
+      .title-block { padding: 14px 0 12px; }
+      h1 {
+        margin: 0;
+        font-size: clamp(40px, 11vw, 56px);
+        font-weight: 900;
+        letter-spacing: 0.14em;
+        line-height: 1.15;
+      }
+      .subtitle {
+        margin: 6px 0 0;
+        font-size: 15px;
+        color: var(--ink-soft);
+        letter-spacing: 0.06em;
+      }
+
+      /* ---------- info table ---------- */
+      table.info {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid var(--line);
+        font-size: 14px;
+      }
+      table.info th, table.info td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: middle;
+      }
+      table.info th {
+        width: 34%;
+        font-weight: 500;
+        background: var(--wash);
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+      }
+      table.info td { font-weight: 500; }
+      table.info td .mono { font-weight: 600; }
+
+      /* ---------- section label ---------- */
+      .section-label {
+        margin: 16px 0 0;
+        padding: 6px 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.3em;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      .section-label .mono {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        color: var(--ink-soft);
+      }
+
+      /* ---------- department entries ---------- */
+      .dept {
+        display: block;
+        border: 1px solid var(--line);
+        border-top: none;
+        padding: 11px 16px 10px;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      a.dept { transition: background 0.12s ease; }
+      a.dept:hover, a.dept:focus-visible { background: var(--wash); }
+      a.dept:active { background: #e9e9e0; }
+      a.dept:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+
+      .dept-head {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .dept-no {
+        font-size: 13px;
+        color: var(--ink-soft);
+        flex: none;
+      }
+      .dept-name {
+        font-size: 22px;
+        font-weight: 900;
+        letter-spacing: 0.1em;
+        line-height: 1.3;
+      }
+      .dept-status {
+        margin-left: auto;
+        flex: none;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        white-space: nowrap;
+      }
+      .dept-status .arrow { font-family: "IBM Plex Mono", monospace; font-weight: 600; margin-left: 6px; }
+
+      .dept-project {
+        margin: 4px 0 0 30px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .dept.pending .dept-project { font-size: 16px; }
+      .dept-meta {
+        margin: 6px 0 0 30px;
+        border-top: 1px dashed var(--line-thin);
+        padding-top: 5px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 28px;
+        font-size: 13px;
+        color: var(--ink-soft);
+      }
+      .dept-meta .k { letter-spacing: 0.08em; margin-right: 8px; }
+      .dept-meta .v { color: var(--ink); font-weight: 500; }
+      .dept-meta .v.mono { font-weight: 600; }
+
+      /* pending department */
+      .dept.pending {
+        color: var(--mute);
+        border-style: dashed;
+        border-color: var(--mute);
+      }
+      .dept.pending .dept-name { font-weight: 700; }
+      .dept.pending .dept-no,
+      .dept.pending .dept-meta,
+      .dept.pending .dept-meta .v { color: var(--mute); }
+      .dept.pending .dept-status { color: var(--mute); }
+
+      @media (max-width: 560px) {
+        .dept { padding: 9px 12px 8px; }
+        .dept-name { font-size: 20px; }
+        .dept-project, .dept-meta { margin-left: 26px; }
+        .dept-meta { gap: 4px 18px; }
+        .stamp { width: 76px; height: 76px; font-size: 17px; margin: 8px 10px 6px 0; }
+      }
+
+      /* ---------- footer ---------- */
+      footer {
+        margin-top: 22px;
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 20px;
+      }
+      .fine-print {
+        font-size: 12px;
+        color: var(--ink-soft);
+        line-height: 1.9;
+        margin: 0;
+      }
+      .stamp {
+        flex: none;
+        width: 84px;
+        height: 84px;
+        border: 2.5px solid var(--stamp);
+        outline: 1px solid var(--stamp);
+        outline-offset: 3px;
+        color: var(--stamp);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        place-items: center;
+        padding: 7px;
+        transform: rotate(-6deg);
+        opacity: 0.88;
+        font-weight: 900;
+        font-size: 19px;
+        line-height: 1.2;
+        letter-spacing: 0.05em;
+        text-align: center;
+        user-select: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="sheet">
+      <div class="form-strip">
+        <span>导诊单</span>
+        <span class="mono">NO. 001</span>
+      </div>
+
+      <div class="title-block">
+        <h1>野生体检中心</h1>
+        <p class="subtitle">一次性查个明白</p>
+      </div>
+
+      <h2 class="section-label">
+        <span>科室一览</span>
+        <span class="mono">DEPARTMENTS</span>
+      </h2>
+
+      <a class="dept" id="dept-chengfen" href="https://xiansuanzhang.github.io/chengfen/">
+        <div class="dept-head">
+          <span class="dept-no mono">01</span>
+          <span class="dept-name">牛马科</span>
+          <span class="dept-status">接诊中<span class="arrow">→</span></span>
+        </div>
+        <p class="dept-project">你是什么职场成分</p>
+        <div class="dept-meta">
+          <span><span class="k">检测方法</span><span class="v">快问快答</span></span>
+          <span><span class="k">检测数量</span><span class="v mono">15 题</span></span>
+        </div>
+      </a>
+
+      <a class="dept" id="dept-lianai" href="https://xiansuanzhang.github.io/lianai/">
+        <div class="dept-head">
+          <span class="dept-no mono">02</span>
+          <span class="dept-name">恋爱脑科</span>
+          <span class="dept-status">接诊中<span class="arrow">→</span></span>
+        </div>
+        <p class="dept-project">谈恋爱时，你是哪种人</p>
+        <div class="dept-meta">
+          <span><span class="k">检测方法</span><span class="v">直觉作答</span></span>
+          <span><span class="k">检测数量</span><span class="v mono">18 题</span></span>
+        </div>
+      </a>
+
+      <a class="dept" id="dept-caiyun" href="https://xiansuanzhang.github.io/caiyun/">
+        <div class="dept-head">
+          <span class="dept-no mono">03</span>
+          <span class="dept-name">财神科</span>
+          <span class="dept-status">接诊中<span class="arrow">→</span></span>
+        </div>
+        <p class="dept-project">你是哪种有钱人</p>
+        <div class="dept-meta">
+          <span><span class="k">检测方法</span><span class="v">小手点金</span></span>
+          <span><span class="k">检测数量</span><span class="v mono">20 题</span></span>
+        </div>
+      </a>
+
+      <a class="dept" id="dept-zonghe" href="https://xiansuanzhang.github.io/zonghe/">
+        <div class="dept-head">
+          <span class="dept-no mono">04</span>
+          <span class="dept-name">综合科</span>
+          <span class="dept-status">接诊中<span class="arrow">→</span></span>
+        </div>
+        <p class="dept-project">综合体检</p>
+        <div class="dept-meta">
+          <span><span class="k">检测方法</span><span class="v">全面排查</span></span>
+          <span><span class="k">检测数量</span><span class="v mono">22 题</span></span>
+        </div>
+      </a>
+
+      <footer>
+        <p class="fine-print">本中心所有项目均为娱乐参考</p>
+        <div class="stamp" aria-hidden="true">
+          <span>正</span><span>经</span><span>体</span><span>检</span>
+        </div>
+      </footer>
+    </main>
+    <script>
+      (function () {
+        function track(id, path, title) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener("click", function () {
+            try {
+              if (window.goatcounter && typeof window.goatcounter.count === "function") {
+                window.goatcounter.count({ path: path, title: title, event: true });
+              }
+            } catch (e) {
+              /* 统计失败不影响跳转 */
+            }
+          });
+        }
+        track("dept-chengfen", "tijian/to-chengfen", "去牛马科");
+        track("dept-lianai", "tijian/to-lianai", "去恋爱脑科");
+        track("dept-caiyun", "tijian/to-caiyun", "去财神科");
+        track("dept-zonghe", "tijian/to-zonghe", "去综合科");
+      })();
+    </script>
+    <script data-goatcounter="https://xiansuanzhang.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  </body>
+</html>
